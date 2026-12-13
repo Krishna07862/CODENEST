@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeNest Academy | Learn. Code. Build.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" onclick="showPage('home')">
+            <span class="brand-icon">&lt;/&gt;</span>
+            <span>CodeNest</span>
+        </a>
+
+        <p class="nav-label">LEARNING SPACE</p>
+
+        <button class="nav-link active" data-page="home" onclick="showPage('home')">⌂ <span>Dashboard</span></button>
+        <button class="nav-link" data-page="html" onclick="showPage('html')">🌐 <span>HTML Academy</span></button>
+        <button class="nav-link" data-page="css" onclick="showPage('css')">🎨 <span>CSS Academy</span></button>
+        <button class="nav-link" data-page="javascript" onclick="showPage('javascript')">⚡ <span>JavaScript Academy</span></button>
+
+        <p class="nav-label">PRACTICE</p>
+
+        <button class="nav-link" data-page="playground" onclick="showPage('playground')">⌨ <span>Code Playground</span></button>
+        <button class="nav-link" data-page="quiz" onclick="startQuiz(); showPage('quiz')">✦ <span>Practice Quiz</span></button>
+        <button class="nav-link" data-page="projects" onclick="showPage('projects')">▣ <span>Projects</span></button>
+        <button class="nav-link" data-page="progress" onclick="showPage('progress')">◷ <span>My Progress</span></button>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-tip">
+                <span>💡</span>
+                <strong>Keep learning!</strong>
+                <p>Small progress every day creates big results.</p>
+            </div>
+            <p class="sidebar-version">CODENEST ACADEMY · 1.0</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="menu-button" onclick="toggleSidebar()">☰</button>
+            <div class="breadcrumb">CodeNest / <span id="current-location">Dashboard</span></div>
+            <div class="top-actions">
+                <span class="streak">🔥 <span id="streak-count">0</span> day streak</span>
+                <span class="user-name" id="user-name"></span>
+                <button class="logout-button" onclick="logout()">Log out</button>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- HOME -->
+            <section class="page active" id="page-home">
+                <div class="welcome">
+                    <div>
+                        <span class="eyebrow">YOUR CODING JOURNEY STARTS HERE</span>
+                        <h1>Welcome to <span>CodeNest.</span></h1>
+                        <p>Learn programming from zero. Practise what you learn. Build something amazing.</p>
+                        <button class="primary-button" onclick="showPage('html')">Start learning →</button>
+                    </div>
+                    <div class="welcome-art">&lt;/&gt;</div>
+                </div>
+
+                <div class="section-title">
+                    <div>
+                        <span class="eyebrow">YOUR LEARNING SPACE</span>
+                        <h2>Your dashboard</h2>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>📚</span>
+                        <p>Lessons completed</p>
+                        <h2 id="lesson-stat">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>🎯</span>
+                        <p>Quiz points</p>
+                        <h2 id="score-stat">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>🔥</span>
+                        <p>Learning streak</p>
+                        <h2 id="home-streak">0 days</h2>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <div>
+                        <span class="eyebrow">CHOOSE YOUR PATH</span>
+                        <h2>Explore the academies</h2>
+                    </div>
+                </div>
+
+                <div class="academy-grid">
+                    <article class="academy-card html-card">
+                        <div class="academy-icon">5</div>
+                        <span class="level">BEGINNER FRIENDLY</span>
+                        <h3>HTML Academy</h3>
+                        <p>Learn how to create the structure of websites.</p>
+                        <button onclick="showPage('html')">Start HTML →</button>
+                    </article>
+
+                    <article class="academy-card css-card">
+                        <div class="academy-icon">✳</div>
+                        <span class="level">BEGINNER FRIENDLY</span>
+                        <h3>CSS Academy</h3>
+                        <p>Learn how to style websites and make them beautiful.</p>
+                        <button onclick="showPage('css')">Start CSS →</button>
+                    </article>
+
+                    <article class="academy-card js-card">
+                        <div class="academy-icon">JS</div>
+                        <span class="level">BEGINNER FRIENDLY</span>
+                        <h3>JavaScript Academy</h3>
+                        <p>Learn programming and make websites interactive.</p>
+                        <button onclick="showPage('javascript')">Start JavaScript →</button>
+                    </article>
+                </div>
+
+                <div class="section-title">
+                    <div>
+                        <span class="eyebrow">TODAY'S CHALLENGE</span>
+                        <h2>Test your knowledge</h2>
+                    </div>
+                </div>
+
+                <div class="challenge-banner">
+                    <div>
+                        <h3>Ready for a quick challenge?</h3>
+                        <p>Answer programming questions and improve your skills.</p>
+                    </div>
+                    <button class="primary-button" onclick="startQuiz(); showPage('quiz')">Take a quiz →</button>
+                </div>
+            </section>
+
+            <!-- ACADEMY -->
+            <section class="page" id="page-html">
+                <div class="page-heading">
+                    <span class="eyebrow">LEARN WEBSITE STRUCTURE</span>
+                    <h1>HTML Academy</h1>
+                    <p>Start from zero and learn how websites are built.</p>
+                </div>
+                <div id="html-course" class="course-layout"></div>
+            </section>
+
+            <section class="page" id="page-css">
+                <div class="page-heading">
+                    <span class="eyebrow">LEARN WEBSITE DESIGN</span>
+                    <h1>CSS Academy</h1>
+                    <p>Learn styling, layouts, responsive design and animations.</p>
+                </div>
+                <div id="css-course" class="course-layout"></div>
+            </section>
+
+            <section class="page" id="page-javascript">
+                <div class="page-heading">
+                    <span class="eyebrow">LEARN PROGRAMMING</span>
+                    <h1>JavaScript Academy</h1>
+                    <p>Understand programming logic and create interactive websites.</p>
+                </div>
+                <div id="javascript-course" class="course-layout"></div>
+            </section>
+
+            <!-- PLAYGROUND -->
+            <section class="page" id="page-playground">
+                <div class="page-heading">
+                    <span class="eyebrow">EXPERIMENT AND CREATE</span>
+                    <h1>Code Playground</h1>
+                    <p>Write code and see your website come to life.</p>
+                </div>
+
+                <div class="playground">
+                    <div class="editor-top">
+                        <div>
+                            <strong>My Code Editor</strong>
+                            <p>Experiment with HTML, CSS and JavaScript. Tip: press Ctrl + Enter to run your code.</p>
+                        </div>
+                        <div class="editor-actions">
+                            <button onclick="resetPlayground()">Reset</button>
+                            <button class="run-button" onclick="runCode()">▶ Run Code</button>
+                        </div>
+                    </div>
+
+                    <div class="editor-tabs">
+                        <button class="editor-tab active" data-editor="html" onclick="switchEditor('html')">HTML</button>
+                        <button class="editor-tab" data-editor="css" onclick="switchEditor('css')">CSS</button>
+                        <button class="editor-tab" data-editor="js" onclick="switchEditor('js')">JavaScript</button>
+                    </div>
+
+                    <div class="editor-panel active" id="editor-html">
+                        <textarea id="html-code" spellcheck="false" aria-label="HTML code editor"></textarea>
+                    </div>
+                    <div class="editor-panel" id="editor-css">
+                        <textarea id="css-code" spellcheck="false" aria-label="CSS code editor"></textarea>
+                    </div>
+                    <div class="editor-panel" id="editor-js">
+                        <textarea id="js-code" spellcheck="false" aria-label="JavaScript code editor"></textarea>
+                    </div>
+
+                    <div class="preview-heading">
+                        <strong>Live Preview</strong>
+                        <span>Output</span>
+                    </div>
+                    <iframe id="code-output" title="Code output" sandbox="allow-scripts"></iframe>
+                </div>
+            </section>
+
+            <!-- QUIZ -->
+            <section class="page" id="page-quiz">
+                <div class="page-heading">
+                    <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+                    <h1>Practice Quiz</h1>
+                    <p>Choose the correct answer and improve your coding knowledge.</p>
+                </div>
+                <div class="quiz-card">
+                    <div class="quiz-info">
+                        <span id="quiz-number">Question 1</span>
+                        <span id="quiz-progress">1 / 10</span>
+                    </div>
+                    <div class="quiz-track"><div id="quiz-fill"></div></div>
+                    <h2 id="quiz-question">Loading question...</h2>
+                    <div id="quiz-options" class="quiz-options"></div>
+                    <p id="quiz-feedback" class="quiz-feedback"></p>
+                    <button id="next-question" class="primary-button" onclick="nextQuestion()" disabled>Next question →</button>
+                </div>
+            </section>
+
+            <!-- PROJECTS -->
+            <section class="page" id="page-projects">
+                <div class="page-heading">
+                    <span class="eyebrow">LEARN BY BUILDING</span>
+                    <h1>Beginner Projects</h1>
+                    <p>Use your knowledge to create real things.</p>
+                </div>
+                <div class="project-grid">
+                    <article class="project-item">
+                        <span>01 · HTML + CSS</span>
+                        <h3>Personal Portfolio</h3>
+                        <p>Create a personal website to introduce yourself.</p>
+                        <button onclick="loadProject('portfolio')">Open in Playground →</button>
+                    </article>
+                    <article class="project-item">
+                        <span>02 · JAVASCRIPT</span>
+                        <h3>Smart Calculator</h3>
+                        <p>Create a working calculator using JavaScript.</p>
+                        <button onclick="loadProject('calculator')">Open in Playground →</button>
+                    </article>
+                    <article class="project-item">
+                        <span>03 · HTML + CSS + JS</span>
+                        <h3>To-Do List</h3>
+                        <p>Build an app to organize daily tasks.</p>
+                        <button onclick="loadProject('todo')">Open in Playground →</button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- PROGRESS -->
+            <section class="page" id="page-progress">
+                <div class="page-heading">
+                    <span class="eyebrow">YOUR ACHIEVEMENTS</span>
+                    <h1>My Progress</h1>
+                    <p>See how far you have come on your coding journey.</p>
+                </div>
+                <div class="progress-card">
+                    <h2>Learning overview</h2>
+                    <div class="progress-summary">
+                        <div>
+                            <span id="progress-lessons">0</span>
+                            <p>Lessons completed</p>
+                        </div>
+                        <div>
+                            <span id="progress-score">0</span>
+                            <p>Quiz points</p>
+                        </div>
+                        <div>
+                            <span id="progress-streak">0</span>
+                            <p>Day streak</p>
+                        </div>
+                    </div>
+                    <h3>Course progress</h3>
+                    <div id="course-progress-list"></div>
+                    <button class="reset-progress" onclick="clearProgress()">Reset all progress</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="account.js"></script>
+</body>
+</html>

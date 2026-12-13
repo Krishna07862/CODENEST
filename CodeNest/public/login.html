@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | CodeNest Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="auth-page">
+    <main class="auth-card">
+        <div class="auth-brand"><span class="brand-icon">&lt;/&gt;</span> CodeNest</div>
+        <h1 id="title">Welcome back</h1>
+        <p class="auth-sub" id="subtitle">Log in to continue learning.</p>
+
+        <div id="google-button"></div>
+        <div class="divider" id="divider" hidden><span>or</span></div>
+
+        <form id="form">
+            <label id="name-field" hidden>Name
+                <input id="name" autocomplete="name" maxlength="60">
+            </label>
+            <label>Email
+                <input id="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label>Password
+                <input id="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+            </label>
+            <p class="auth-error" id="error" role="alert"></p>
+            <button class="primary-button" id="submit">Log in</button>
+        </form>
+
+        <p class="auth-switch">
+            <span id="switch-text">New to CodeNest?</span>
+            <button type="button" id="switch">Create an account</button>
+        </p>
+    </main>
+    <script src="login.js"></script>
+</body>
+</html>
