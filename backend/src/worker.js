@@ -40,7 +40,8 @@ module.exports = async function startWorker() {
             let sameSite = true;
             if (origin) {
                 try {
-                    sameSite = new URL(origin).host === request.host;
+                    const originHost = new URL(origin).host;
+sameSite = originHost === request.host || originHost === "moonlit-semolina-489c31.netlify.app";
                 } catch {
                     sameSite = false;
                 }
