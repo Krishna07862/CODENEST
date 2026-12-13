@@ -1,0 +1,17 @@
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.auth-card { width: 100%; max-width: 400px; background: var(--white); border: 1px solid var(--border); border-radius: 24px; padding: 34px 30px; box-shadow: 0 18px 50px rgba(53,78,62,0.08); }
+.auth-brand { display: flex; align-items: center; gap: 12px; font: 800 24px 'Outfit', sans-serif; margin-bottom: 28px; }
+.auth-card h1 { font: 700 27px 'Outfit', sans-serif; }
+.auth-sub { color: var(--muted); margin: 4px 0 22px; }
+#google-button { display: flex; justify-content: center; }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--muted); margin: 18px 0; }
+.auth-card [hidden] { display: none; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.auth-card label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.auth-card input { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; font: inherit; border: 1px solid var(--sage); border-radius: 12px; }
+.auth-card input:focus { outline: 2px solid var(--sage-dark); }
+.auth-error { color: #A15F4D; min-height: 22px; font-size: 14px; margin-bottom: 8px; }
+.auth-card .primary-button { width: 100%; }
+.auth-card button:disabled { opacity: 0.6; }
+.auth-switch { text-align: center; margin-top: 20px; color: var(--muted); font-size: 14px; }
+.auth-switch button { border: 0; background: none; color: var(--green); font-weight: 700; }
